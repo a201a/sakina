@@ -262,8 +262,7 @@ private fun LocationSettings(onBack: () -> Unit) {
                         .padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Tx(p.n + " — " + p.city, size = 14.sp, modifier = Modifier.weight(1f))
-                    if (on) Icon(Icons.Filled.Check, contentDescription = "محددة", tint = sk.sage)
+                    Tx(p.name + " — " + p.city, size = 14.sp, modifier = Modifier.weight(1f))
                 }
             }
         }
