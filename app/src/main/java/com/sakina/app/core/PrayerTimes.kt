@@ -32,24 +32,29 @@ object PrayerTimes {
     fun lat(): Double = Cfg.dbl("lat", 33.3152)
     fun lng(): Double = Cfg.dbl("lng", 44.3661)
 
+    /** طريقة الحساب كما حسبتها اللوحة (زوايا الفجر والعشاء والمغرب) */
     fun method(): Method {
-        val id = Cfg.int("meth", 3)
-        if (id == 99) {
-            val mm = Cfg.dbl("cm", 0.0)
+        if (Cfg.str("mf", "") != "") {
+            val m1 = Cfg.dbl("mm1", 0.0)
+            val mm = Cfg.dbl("mmm", 0.0)
+            val i = Cfg.dbl("mi", 0.0)
+            val im = Cfg.dbl("mim", 0.0)
             return Method(
-                99, "مخصّصة",
-                f = Cfg.dbl("cf", 18.0),
-                i = Cfg.dbl("ci", 17.0),
+                0, "اللوحة",
+                f = Cfg.dbl("mf", 18.0),
+                i = if (i > 0) i else null,
+                im = if (im > 0) im else null,
+                m = if (m1 > 0) m1 else null,
                 mm = if (mm > 0) mm else null
             )
         }
-        return StaticData.methods.firstOrNull { it.id == id } ?: StaticData.methods[3]
+        return StaticData.methods.firstOrNull { it.id == 3 } ?: StaticData.methods[0]
     }
 
     /** مواقيت يوم محدد بالدقائق منذ منتصف الليل: الفجر، الشروق، الظهر، العصر، المغرب، العشاء */
     fun compute(date: LocalDate): DoubleArray {
         val zone = ZoneId.systemDefault()
-        val tz = date.atTime(12, 0).atZone(zone).offset.totalSeconds / 3600.0
+        val tz = date.atTime(12, 0).atZone(zone).offset.totalSeconds / 3600.0 + Cfg.int("dst", 0)
         val lat = lat()
         val lng = lng()
         val asrFactor = Cfg.int("asr", 1).toDouble()

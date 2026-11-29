@@ -2,8 +2,8 @@
 <resources>
     <color name="ic_bg">#1B2543</color>
     <style name="Theme.Sakina" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#F7F2EA</item>
+        <item name="android:statusBarColor">#1F4B73</item>
+        <item name="android:navigationBarColor">#FFFDF9</item>
     </style>
 </resources>
