@@ -23,7 +23,7 @@ object Cfg {
         try { sp.getString(k, d) ?: d } catch (e: ClassCastException) { d }
 
     fun dbl(k: String, d: Double): Double =
-        try { (sp.getString(k, null) ?: return d).toDouble() } catch (e: Exception) { d }
+        try { sp.getString(k, null)?.toDoubleOrNull() ?: d } catch (e: Exception) { d }
 
     fun put(k: String, v: Int) { sp.edit().putInt(k, v).apply() }
     fun put(k: String, v: Boolean) { sp.edit().putBoolean(k, v).apply() }
